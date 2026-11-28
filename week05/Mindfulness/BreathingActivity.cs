@@ -12,25 +12,48 @@ class BreathingActivity : Activity
 
     public void Run()
     {
-        int seconds = 9;
-        int loops = 0;
+        int seconds = 8;
         DisplayStartingMessage();
-        int count = _duration / (seconds * 2);
-        if (count <= 0)
+        int count = _duration / seconds;
+        int remainder = _duration % seconds;
+        int direction = 0;
+        while (count != 0)
         {
-            count = 1;
+            if (count % 2 == 0)
+            {
+                Console.WriteLine("");
+                Console.WriteLine("");
+                Console.Write("Breathe in... ");
+                direction = 1;
+            }
+            if (count % 2 != 0)
+            {
+                Console.WriteLine("");
+                Console.Write("Breathe out... ");
+                direction = 0;
+            }
+            ShowCountDown(seconds);
+            count -= 1;
         }
-        while (loops != count)
+        if (remainder != 0)
         {
-            Console.WriteLine("");
-            Console.WriteLine("");
-            Console.Write("Breathe in... ");
-            ShowCountDown(seconds);
-            Console.WriteLine("");
-            Console.Write("Breathe out... ");
-            ShowCountDown(seconds);
-            loops += 1;
+            if (direction == 0)
+            {
+                Console.WriteLine("");
+                Console.WriteLine("");
+                Console.Write("Breathe in... ");
+                ShowCountDown(remainder);
+                remainder = 0;
+            }
+            else
+            {
+                Console.WriteLine("");
+                Console.Write("Breathe out... ");
+                ShowCountDown(remainder);
+                remainder = 0;
+            }
         }
+        
         DisplayEndingMessage();
         Console.Clear();
     }
