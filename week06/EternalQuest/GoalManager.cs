@@ -5,6 +5,7 @@ using System.IO;
 using System.IO.Enumeration;
 using System.Runtime.CompilerServices;
 using System.Threading.Channels;
+using System.Runtime.Serialization;
 
 public class GoalManager
 {
@@ -162,6 +163,10 @@ public class GoalManager
         Console.Clear();
         Console.Write("What is the filename for the goal file? ");
         string filename = Console.ReadLine();
+        if (File.Exists(filename))
+        {
+            File.WriteAllText(filename, string.Empty);
+        }
         using (StreamWriter outputFile = new StreamWriter(filename))
         {
             outputFile.WriteLine(_score);
@@ -188,7 +193,7 @@ public class GoalManager
                 string name = parts[1];
                 string description = parts[2];
                 int points = int.Parse(parts[3]);
-                bool complete = bool.Parse(parts[3]);
+                bool complete = bool.Parse(parts[4]);
                 SimpleGoal simpleGoal = new SimpleGoal(name, description, points, complete);
                 _goals.Add(simpleGoal);
             }
@@ -198,7 +203,7 @@ public class GoalManager
                 string name = parts[1];
                 string description = parts[2];
                 int points = int.Parse(parts[3]);
-                SimpleGoal eternalGoal = new SimpleGoal(name, description, points);
+                EternalGoal eternalGoal = new EternalGoal(name, description, points);
                 _goals.Add(eternalGoal);
             }
 
@@ -207,14 +212,14 @@ public class GoalManager
                 string name = parts[1];
                 string description = parts[2];
                 int points = int.Parse(parts[3]);
-                int bonus = int.Parse(parts[3]);
-                int target = int.Parse(parts[3]);
-                int amountCompleted = int.Parse(parts[3]);
-                ChecklistGoal checklistGoal = new ChecklistGoal(name, description, points, bonus, target, amountCompleted);
+                int bonus = int.Parse(parts[4]);
+                int target = int.Parse(parts[5]);
+                int amountCompleted = int.Parse(parts[6]);
+                ChecklistGoal checklistGoal = new ChecklistGoal(name, description, points, target, bonus, amountCompleted);
                 _goals.Add(checklistGoal);
             }
 
-            else
+            if (int.TryParse(parts[0], out int result))
             {
                 _score = int.Parse(parts[0]);
             }
