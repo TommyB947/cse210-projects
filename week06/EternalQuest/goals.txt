@@ -1,0 +1,4 @@
+3151
+SimpleGoal,food,is good,100,True
+EternalGoal,food,is good,10
+ChecklistGoal,yes ,please,1000,1,3,3
